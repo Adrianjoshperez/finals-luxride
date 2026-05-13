@@ -8,7 +8,8 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
 class Screen4ChooseLuxActivity : AppCompatActivity() {
-    private var isSelected = false
+
+    private var selectedCar = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -18,18 +19,105 @@ class Screen4ChooseLuxActivity : AppCompatActivity() {
         val l = findViewById<FrameLayout>(R.id.cardLambo)
         val f = findViewById<FrameLayout>(R.id.cardFerrari)
         val b = findViewById<FrameLayout>(R.id.cardBugatti)
-        val btn = findViewById<Button>(R.id.btnConfirm)
 
-        s.setOnClickListener { isSelected = true; Toast.makeText(this, "Sedan Selected", Toast.LENGTH_SHORT).show() }
-        l.setOnClickListener { isSelected = true; Toast.makeText(this, "Lambo Selected", Toast.LENGTH_SHORT).show() }
-        f.setOnClickListener { isSelected = true; Toast.makeText(this, "Ferrari Selected", Toast.LENGTH_SHORT).show() }
-        b.setOnClickListener { isSelected = true; Toast.makeText(this, "Bugatti Selected", Toast.LENGTH_SHORT).show() }
+        val btnConfirm = findViewById<Button>(R.id.btnConfirm)
+        val btnReviews = findViewById<Button>(R.id.btnReviews)
 
-        btn.setOnClickListener {
-            if (isSelected) {
-                startActivity(Intent(this, Screen5MapActivity::class.java))
+        // SELECT VEHICLE
+
+        s.setOnClickListener {
+
+            selectedCar = "Sedan"
+
+            Toast.makeText(
+                this,
+                "Sedan Selected",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+
+        l.setOnClickListener {
+
+            selectedCar = "Lambo"
+
+            Toast.makeText(
+                this,
+                "Lambo Selected",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+
+        f.setOnClickListener {
+
+            selectedCar = "Ferrari"
+
+            Toast.makeText(
+                this,
+                "Ferrari Selected",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+
+        b.setOnClickListener {
+
+            selectedCar = "Bugatti"
+
+            Toast.makeText(
+                this,
+                "Bugatti Selected",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+
+        // GO TO MAP SCREEN
+
+        btnConfirm.setOnClickListener {
+
+            if (selectedCar.isNotEmpty()) {
+
+                startActivity(
+                    Intent(
+                        this,
+                        Screen5MapActivity::class.java
+                    )
+                )
+
             } else {
-                Toast.makeText(this, "Please select a car first", Toast.LENGTH_SHORT).show()
+
+                Toast.makeText(
+                    this,
+                    "Please select a car first",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+
+        // GO TO SCREEN 6 REVIEWS
+
+        btnReviews.setOnClickListener {
+
+            if (selectedCar.isNotEmpty()) {
+
+                val intent = Intent(
+                    this,
+                    Screen6::class.java
+                )
+
+                // SEND SELECTED CAR
+                intent.putExtra(
+                    "car_name",
+                    selectedCar
+                )
+
+                startActivity(intent)
+
+            } else {
+
+                Toast.makeText(
+                    this,
+                    "Please select a car first",
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
     }

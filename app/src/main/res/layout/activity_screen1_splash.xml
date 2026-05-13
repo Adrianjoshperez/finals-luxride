@@ -3,9 +3,41 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@android:color/black">
+
     <ImageView
+        android:id="@+id/imgLogo"
         android:layout_width="200dp"
         android:layout_height="200dp"
-        android:layout_centerInParent="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="120dp"
         android:src="@drawable/logo" />
+
+    <!-- LOGIN BUTTON -->
+    <Button
+        android:id="@+id/btnLogin1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/imgLogo"
+        android:layout_marginTop="30dp"
+        android:layout_marginStart="30dp"
+        android:layout_marginEnd="30dp"
+        android:text="LOGIN"
+        android:textStyle="bold"
+        android:textColor="@android:color/black"
+        android:backgroundTint="@android:color/white" />
+
+    <!-- REGISTER BUTTON -->
+    <Button
+        android:id="@+id/btnRegister1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/btnLogin1"
+        android:layout_marginTop="15dp"
+        android:layout_marginStart="30dp"
+        android:layout_marginEnd="30dp"
+        android:text="REGISTER"
+        android:textStyle="bold"
+        android:textColor="@android:color/black"
+        android:backgroundTint="#FFD700" />
+
 </RelativeLayout>

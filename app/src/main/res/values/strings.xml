@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">Lux</string>
+
+    <string-array name="issues">
+        <item>Late Driver</item>
+        <item>Wrong Fare</item>
+        <item>Car Not Clean</item>
+        <item>Driver Behavior</item>
+        <item>App Bug</item>
+    </string-array>
+
 </resources>
