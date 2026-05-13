@@ -12,16 +12,34 @@ import javax.swing.ImageIcon;
  * @author lario
  */
 public class MenuScreen extends javax.swing.JFrame {
-
+    
+    
+    private AboutScreen aboutScreen = null;
+    
     /**
      * Creates new form MenuScreen
      */
     public MenuScreen() {
         initComponents();
-        
+        Music.getInstance().stop();
+        Music.getInstance().forcePlay(Music.Track.MENU);
         ImageIcon menuScreen = new ImageIcon(getClass().getResource("/Backgrounds/mainmenu.png"));
         Image menuscreen = menuScreen.getImage().getScaledInstance(lblMenuScreen.getWidth(), lblMenuScreen.getHeight(), Image.SCALE_DEFAULT);
         lblMenuScreen.setIcon(new ImageIcon(menuscreen)); 
+         btnPVP.setOpaque(false);
+        btnPVP.setContentAreaFilled(false);
+        btnPVP.setBorderPainted(false);
+        btnPVP.setFocusPainted(false);
+
+        btnPVE.setOpaque(false);
+        btnPVE.setContentAreaFilled(false);
+        btnPVE.setBorderPainted(false);
+        btnPVE.setFocusPainted(false);
+
+        btnArcade.setOpaque(false);
+        btnArcade.setContentAreaFilled(false);
+        btnArcade.setBorderPainted(false);
+        btnArcade.setFocusPainted(false);
     }
 
     /**
@@ -33,18 +51,26 @@ public class MenuScreen extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        btnLeaderboard = new javax.swing.JButton();
         btnPVP = new javax.swing.JButton();
         btnPVE = new javax.swing.JButton();
         btnArcade = new javax.swing.JButton();
+        AboutButton = new javax.swing.JButton();
         lblMenuScreen = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setMaximumSize(new java.awt.Dimension(1920, 1080));
         setMinimumSize(new java.awt.Dimension(1920, 1080));
         setSize(new java.awt.Dimension(1920, 1080));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        btnPVP.setText("PVP");
+        btnLeaderboard.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Objects/leaderboardBtn.png"))); // NOI18N
+        btnLeaderboard.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLeaderboardActionPerformed(evt);
+            }
+        });
+        getContentPane().add(btnLeaderboard, new org.netbeans.lib.awtextra.AbsoluteConstraints(1770, 50, 130, 50));
+
         btnPVP.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnPVPActionPerformed(evt);
@@ -52,21 +78,31 @@ public class MenuScreen extends javax.swing.JFrame {
         });
         getContentPane().add(btnPVP, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 720, 440, 190));
 
-        btnPVE.setText("PVE");
         btnPVE.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnPVEActionPerformed(evt);
             }
         });
-        getContentPane().add(btnPVE, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 730, 440, 190));
+        getContentPane().add(btnPVE, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 720, 440, 190));
 
-        btnArcade.setText("Arcade");
         btnArcade.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnArcadeActionPerformed(evt);
             }
         });
         getContentPane().add(btnArcade, new org.netbeans.lib.awtextra.AbsoluteConstraints(1410, 730, 440, 190));
+
+        AboutButton.setBackground(new java.awt.Color(102, 102, 102));
+        AboutButton.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 12)); // NOI18N
+        AboutButton.setForeground(new java.awt.Color(255, 255, 255));
+        AboutButton.setText("ABOUT");
+        AboutButton.setBorder(null);
+        AboutButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                AboutButtonActionPerformed(evt);
+            }
+        });
+        getContentPane().add(AboutButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(1830, 10, 70, 30));
 
         lblMenuScreen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Backgrounds/mainmenu.png"))); // NOI18N
         lblMenuScreen.setMaximumSize(new java.awt.Dimension(1920, 1080));
@@ -106,6 +142,55 @@ public class MenuScreen extends javax.swing.JFrame {
         
     }//GEN-LAST:event_btnArcadeActionPerformed
 
+    private void AboutButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AboutButtonActionPerformed
+        // TODO add your handling code here:
+        
+            if (aboutScreen == null || !aboutScreen.isVisible()) {
+            aboutScreen = new AboutScreen();
+            aboutScreen.setVisible(true);
+        } else {
+        
+        aboutScreen.toFront();
+        }
+
+    }//GEN-LAST:event_AboutButtonActionPerformed
+
+    private void btnLeaderboardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLeaderboardActionPerformed
+    //PRIME - LEADERBOARD
+    java.util.List<String> scoreRecords = new java.util.ArrayList<>();
+    
+    try (java.io.BufferedReader br = new java.io.BufferedReader(new java.io.FileReader("users.txt"))) {
+        String line;
+        while ((line = br.readLine()) != null) {
+            String[] data = line.split(",");
+            // Safety Check: Only grab lines that look like a score (2 columns, 2nd column is a number)
+            if (data.length >= 2 && data[1].matches("\\d+")) {
+                scoreRecords.add(line);
+            }
+        }
+    } catch (java.io.IOException e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "No records found in users.txt!");
+        return;
+    }
+
+    // Sort: Fast times (lower numbers) first
+    scoreRecords.sort((a, b) -> {
+        int timeA = Integer.parseInt(a.split(",")[1].trim());
+        int timeB = Integer.parseInt(b.split(",")[1].trim());
+        return Integer.compare(timeA, timeB);
+    });
+
+    StringBuilder sb = new StringBuilder("--- ARCADE LEADERBOARD ---\n\n");
+    for (int i = 0; i < Math.min(scoreRecords.size(), 10); i++) {
+        String[] data = scoreRecords.get(i).split(",");
+        int seconds = Integer.parseInt(data[1].trim());
+        String formatted = String.format("%02d:%02d", seconds / 60, seconds % 60);
+        sb.append((i + 1) + ". " + data[0] + " - " + formatted + "\n");
+    }
+
+    javax.swing.JOptionPane.showMessageDialog(this, new javax.swing.JTextArea(sb.toString()), "Leaderboard", javax.swing.JOptionPane.PLAIN_MESSAGE);
+    }//GEN-LAST:event_btnLeaderboardActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -142,7 +227,9 @@ public class MenuScreen extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton AboutButton;
     private javax.swing.JButton btnArcade;
+    private javax.swing.JButton btnLeaderboard;
     private javax.swing.JButton btnPVE;
     private javax.swing.JButton btnPVP;
     private javax.swing.JLabel lblMenuScreen;

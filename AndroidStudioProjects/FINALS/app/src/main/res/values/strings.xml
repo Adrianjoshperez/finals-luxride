@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FINALS</string>
+    <string name="car_model">Porsche 911 GT3 RS</string>
+    <string name="car_category">Track-Focused Sports Car</string>
+    <string name="btn_see_reviews">SEE ALL REVIEWS</string>
+    <string name="btn_write_review">WRITE A REVIEW</string>
+    <string name="label_performance">PERFORMANCE</string>
+    <string name="label_driving_scores">DRIVING SCORES</string>
+    <string name="label_reviews">DRIVER REVIEWS</string>
+    <string name="label_overall">OVERALL RATING</string>
+</resources>

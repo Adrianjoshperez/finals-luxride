@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.FINALS" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/gold_primary</item>
+        <item name="colorPrimaryDark">@color/black_deep</item>
+        <item name="colorAccent">@color/gold_primary</item>
+        <item name="android:windowBackground">@color/black_deep</item>
+        <item name="android:statusBarColor">@color/black_deep</item>
+        <item name="android:navigationBarColor">@color/black_deep</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="TextCarTitle">
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextSectionHeader">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/gold_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.15</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="TextRatingBig">
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textSize">60sp</item>
+        <item name="android:textColor">@color/gold_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextSpecValue">
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextSpecLabel">
+        <item name="android:textSize">10sp</item>
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="TextReviewTitle">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextReviewBody">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:lineSpacingMultiplier">1.6</item>
+    </style>
+
+    <style name="ButtonGold">
+        <item name="android:textColor">@color/black_deep</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="ButtonOutlined">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+</resources>

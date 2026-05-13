@@ -32,7 +32,9 @@ import Characters.CharacterLogicClasses.Wembymama;
 
 
 public class CharacterSelectScreen extends javax.swing.JFrame {
-
+        private BackstoryScreen backstoryPVP;
+        private BackstoryScreen backstoryPVE;
+        private BackstoryScreen backstoryArcade;
     // true = Bot picks itself, false = Player picks for Bot
     private boolean doesBotPickRandom = true;
     
@@ -45,9 +47,44 @@ public class CharacterSelectScreen extends javax.swing.JFrame {
     private Character playerArcadeCharacter;
     private String arcadeDifficulty = "Medium";
     
+    //PRIME - FILE HANDLING RECORD IN LEADERBOARD
+    private int arcadeTotalTime = 0;
+
+    private void saveArcadeRecord() {
+        
+        // If you have a global 'currentUser' variable, use it here. 
+        // Otherwise, this prompts the user for their name to record the score.
+        String username = javax.swing.JOptionPane.showInputDialog(this, "Enter your name for the Leaderboard:");
+        if (username == null || username.trim().isEmpty()) username = "Anonymous";
+
+        try (java.io.FileWriter fw = new java.io.FileWriter("users.txt", true);
+             java.io.PrintWriter out = new java.io.PrintWriter(new java.io.BufferedWriter(fw))) {
+
+            // We save it as Name,Time. 
+            // Your login logic uses Name,Password, but that's okay—
+            // the Leaderboard will just ignore the password lines.
+            out.println(username + "," + arcadeTotalTime);
+
+        } catch (java.io.IOException e) {
+            System.out.println("Error saving score to users.txt: " + e.getMessage());
+        }
+        
+//        // Replace "Current_User" with your actual login variable if you have one
+//        String username = "Player1"; 
+//
+//        try (java.io.FileWriter fw = new java.io.FileWriter("user.txt", true);
+//             java.io.PrintWriter out = new java.io.PrintWriter(new java.io.BufferedWriter(fw))) {
+//            out.println(username + "," + arcadeTotalTime);
+//        } catch (java.io.IOException e) {
+//            System.out.println("Error saving score: " + e.getMessage());
+//        }
+    }
     
     private void startFight(){
         
+        Music.getInstance().stop();
+        Music.getInstance().forcePlay(Music.Track.FIGHT);
+
         //UPDATED PART: PRIME
         //Logic intended is to implement the logic for PVE inside the startFight(), para mastart ang FightScreen specifically for PVE
         
@@ -443,39 +480,65 @@ public class CharacterSelectScreen extends javax.swing.JFrame {
         
         //to show the fightscreen with the applied arcade mode enabled
         FightScreen fightscreen = new FightScreen(player1Character, player2Character, true, arcadeDifficulty);
-        fightscreen.setArcadeMode(true, this); 
+        fightscreen.setArcadeMode(true, this, roundNumber); 
         
         fightscreen.setVisible(true);
         this.dispose();
     }
     
-    public void onArcadeBattleEnd(boolean playerWon, Character opponent){
-        if(playerWon){
-            //if you won, this will move you to the next round
-            currentOpponentIndex++;
-            
-            //resets player stats taga new opponent
+    public void onArcadeBattleEnd(boolean playerWon, Character opponent, int matchTime){
+//        if(playerWon){
+//            //if you won, this will move you to the next round
+//            currentOpponentIndex++;
+//            
+//            //resets player stats taga new opponent
+//            player1Character.resetStats();
+//            
+//            //Show progress message
+//            javax.swing.JOptionPane.showMessageDialog(null, "VICTORY! You defeated " + opponent.getName() + "!\n" + "Progress: " + currentOpponentIndex + " / 7 opponents defeated.", "Arcade Progress", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+//            
+//            //Starts the next battle
+//            startArcadeFight();
+
+        if (playerWon) {
+        // 1. Record the time and move to the next opponent
+        arcadeTotalTime += matchTime; 
+        currentOpponentIndex++;
+
+        // 2. CRITICAL: Reset the player's health and stamina for the next fight
+        if (player1Character != null) {
             player1Character.resetStats();
-            
-            //Show progress message
-            javax.swing.JOptionPane.showMessageDialog(null, "VICTORY! You defeated " + opponent.getName() + "!\n" + "Progress: " + currentOpponentIndex + " / 7 opponents defeated.", "Arcade Progress", javax.swing.JOptionPane.INFORMATION_MESSAGE);
-            
-            //Starts the next battle
-            startArcadeFight();
-        }else{
-            //If you lost, it will ask you if you want to retry or quit
-            Object[] options = {"Retry", "Quit"};
-            int choice = javax.swing.JOptionPane.showOptionDialog(null, "DEFEATED! You were defeated by " + opponent.getName() + ".\n" + "Progress: " + currentOpponentIndex + " / 7 opponents defeated.\n\n" + "What would you like to do?", "Arcade Mode - Game Over", javax.swing.JOptionPane.YES_NO_OPTION, javax.swing.JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
-            
-            if(choice == 0){
-                //Retry the same opponent
-                
-                //reset stats
-                player1Character.resetStats();
-                
+        }
+
+        // 3. Check if the ladder is completed
+            if (currentOpponentIndex >= arcadeOpponents.size()) {
+                saveArcadeRecord(); 
+                javax.swing.JOptionPane.showMessageDialog(this, 
+                    "ARCADE COMPLETE!\nTotal Time: " + String.format("%02d:%02d", arcadeTotalTime / 60, arcadeTotalTime % 60), 
+                    "Hall of Fame", 
+                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
+
+                new MenuScreen().setVisible(true);
+                this.dispose();
+            } else {
+                // Proceed to the next battle with full stats
                 startArcadeFight();
-            }else{
-                //Quit back to main menu 
+            }
+        } else {
+            // Handle defeat (Retry or Quit)
+            Object[] options = {"Retry", "Quit"};
+            int choice = javax.swing.JOptionPane.showOptionDialog(null, 
+                "DEFEATED! You fell to " + opponent.getName() + ".\nProgress: " + currentOpponentIndex + " / 7 defeated.", 
+                "Game Over", 
+                javax.swing.JOptionPane.YES_NO_OPTION, 
+                javax.swing.JOptionPane.ERROR_MESSAGE, 
+                null, options, options[0]);
+
+            if (choice == 0) {
+                // Reset stats even on retry so the player doesn't start with 0 HP
+                player1Character.resetStats();
+                startArcadeFight();
+            } else {
                 new MenuScreen().setVisible(true);
                 this.dispose();
             }
@@ -532,14 +595,15 @@ public class CharacterSelectScreen extends javax.swing.JFrame {
     public CharacterSelectScreen() {
         initComponents();
         setupCharacterButtons();
-        
+        setupBackstoryPanels();
         ImageIcon pic = new ImageIcon(getClass().getResource("/Backgrounds/SelectScreenCharacters.png"));
         Image img = pic.getImage().getScaledInstance(lblCharacterSelectScreen.getWidth(), lblCharacterSelectScreen.getHeight(), Image.SCALE_DEFAULT);
         lblCharacterSelectScreen.setIcon(new ImageIcon(img));
-        
-        //Character Picks placeholders
         lblChc2.setBackground(new java.awt.Color(0, 0, 0, 150));
         lblChc1.setBackground(new java.awt.Color(0, 0, 0, 150));
+        //Character Picks placeholders
+        //lblChc2.setBackground(new java.awt.Color(0, 0, 0, 150));
+        //lblChc1.setBackground(new java.awt.Color(0, 0, 0, 150));
         
             
      /*   
@@ -1071,7 +1135,62 @@ public class CharacterSelectScreen extends javax.swing.JFrame {
     private void btnSteph1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSteph1ActionPerformed
         selectCharacter(new ChefCurry());
     }//GEN-LAST:event_btnSteph1ActionPerformed
+        private void addHoverListeners(javax.swing.JButton btn, Character character, BackstoryScreen backstory) {
+    btn.addMouseListener(new java.awt.event.MouseAdapter() {
+        @Override
+        public void mouseEntered(java.awt.event.MouseEvent evt) {
+            backstory.showCharacterInfo(
+                character.getName(),
+                character.getImagePath(),
+                character.getBackstory(),
+                CharacterSelectScreen.this.getClass()
+            );
+        }
+        @Override
+        public void mouseExited(java.awt.event.MouseEvent evt) {
+            backstory.hidePanel();
+        }
+    });
+}
+            private void setupBackstoryPanels() {
+    int bsX = 675, bsY = 290, bsW = 410, bsH = 370;
 
+    backstoryPVP = new BackstoryScreen();
+    pnlPVP.add(backstoryPVP, new org.netbeans.lib.awtextra.AbsoluteConstraints(bsX, bsY, bsW, bsH));
+    pnlPVP.setComponentZOrder(backstoryPVP, 0);
+    addHoverListeners(btnJordan,  new AirJordan(),  backstoryPVP);
+    addHoverListeners(btnKobe,    new Kowbe(),       backstoryPVP);
+    addHoverListeners(btnLarry,   new LarryBird(),   backstoryPVP);
+    addHoverListeners(btnLebron,  new Lebrony(),     backstoryPVP);
+    addHoverListeners(btnShack,   new ShakeroNiel(), backstoryPVP);
+    addHoverListeners(btnLuca,    new Luca(),        backstoryPVP);
+    addHoverListeners(btnSteph,   new ChefCurry(),   backstoryPVP);
+    addHoverListeners(btnWemba,   new Wembymama(),   backstoryPVP);
+
+    backstoryPVE = new BackstoryScreen();
+    pnlPVE.add(backstoryPVE, new org.netbeans.lib.awtextra.AbsoluteConstraints(bsX, bsY, bsW, bsH));
+    pnlPVE.setComponentZOrder(backstoryPVE, 0);
+    addHoverListeners(btnJordan1, new AirJordan(),  backstoryPVE);
+    addHoverListeners(btnKobe1,   new Kowbe(),       backstoryPVE);
+    addHoverListeners(btnLarry1,  new LarryBird(),   backstoryPVE);
+    addHoverListeners(btnLebron1, new Lebrony(),     backstoryPVE);
+    addHoverListeners(btnShack1,  new ShakeroNiel(), backstoryPVE);
+    addHoverListeners(btnLuca1,   new Luca(),        backstoryPVE);
+    addHoverListeners(btnSteph1,  new ChefCurry(),   backstoryPVE);
+    addHoverListeners(btnWemba1,  new Wembymama(),   backstoryPVE);
+
+    backstoryArcade = new BackstoryScreen();
+    pnlArcade.add(backstoryArcade, new org.netbeans.lib.awtextra.AbsoluteConstraints(bsX, bsY, bsW, bsH));
+    pnlArcade.setComponentZOrder(backstoryArcade, 0);
+    addHoverListeners(btnJordan2, new AirJordan(),  backstoryArcade);
+    addHoverListeners(btnKobe2,   new Kowbe(),       backstoryArcade);
+    addHoverListeners(btnLarry2,  new LarryBird(),   backstoryArcade);
+    addHoverListeners(btnLebron2, new Lebrony(),     backstoryArcade);
+    addHoverListeners(btnShack2,  new ShakeroNiel(), backstoryArcade);
+    addHoverListeners(btnLuca2,   new Luca(),        backstoryArcade);
+    addHoverListeners(btnSteph2,  new ChefCurry(),   backstoryArcade);
+    addHoverListeners(btnWemba2,  new Wembymama(),   backstoryArcade);
+}
     
     /**
      * @param args the command line arguments

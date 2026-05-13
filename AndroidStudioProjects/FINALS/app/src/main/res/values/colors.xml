@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Keep originals so nothing breaks -->
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- App theme colors -->
+    <color name="black_deep">#050507</color>
+    <color name="black_surface">#0D0D10</color>
+    <color name="black_card">#131318</color>
+    <color name="black_elevated">#1C1C24</color>
+    <color name="black_border">#2A2A35</color>
+    <color name="yellow_500">#FFD700</color>
+    <color name="gold_primary">#F0B429</color>
+    <color name="gold_light">#FFD166</color>
+
+    <color name="red_accent">#E63946</color>
+
+    <color name="text_primary">#F0F0F5</color>
+    <color name="text_secondary">#9090A8</color>
+    <color name="text_muted">#50505F</color>
+</resources>
