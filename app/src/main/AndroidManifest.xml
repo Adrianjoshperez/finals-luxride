@@ -12,45 +12,28 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Lux"
         tools:targetApi="31">
-        <activity
-            android:name=".Screen10History"
-            android:exported="false" />
-        <activity
-            android:name=".Screen9"
-            android:exported="false" />
-        <activity
-            android:name=".Screen8"
-            android:exported="false" /> <!-- SPLASH SCREEN -->
+
         <activity
             android:name=".Screen1SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity> <!-- LOGIN -->
-        <activity
-            android:name=".Screen2LoginActivity"
-            android:exported="false" /> <!-- REGISTER -->
-        <activity
-            android:name=".Screen3RegisterActivity"
-            android:exported="false" /> <!-- CHOOSE CAR -->
-        <activity
-            android:name=".Screen4ChooseLuxActivity"
-            android:exported="false" /> <!-- MAP -->
-        <activity
-            android:name=".Screen5MapActivity"
-            android:exported="false" /> <!-- REVIEWS SCREEN -->
-        <activity
-            android:name=".Screen6"
-            android:exported="false" /> <!-- DESTINATION + FARE SCREEN -->
-        <activity
-            android:name=".Screen7"
-            android:exported="false" /> <!-- MAIN -->
-        <activity
-            android:name=".MainActivity"
-            android:exported="false" />
+        </activity>
+
+        <activity android:name=".Screen2LoginActivity" android:exported="false" />
+        <activity android:name=".Screen3RegisterActivity" android:exported="false" />
+
+        <activity android:name=".Screen4ChooseLuxActivity" android:exported="false" />
+        <activity android:name=".Screen5ArrivalActivity" android:exported="false" />
+        <activity android:name=".Screen6ReviewsActivity" android:exported="false" />
+        <activity android:name=".Screen7DestinationActivity" android:exported="false" />
+
+        <activity android:name=".Screen8ReportActivity" android:exported="false" />
+        <activity android:name=".Screen9PromoActivity" android:exported="false" />
+        <activity android:name=".Screen10HistoryActivity" android:exported="false" />
+
     </application>
 
 </manifest>

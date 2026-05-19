@@ -11,14 +11,12 @@ class Screen2LoginActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_screen2_login)
 
-        val btnLogin = findViewById<Button>(R.id.loginButton)
-        val tvGoToRegister = findViewById<TextView>(R.id.tvGoToRegister)
-
-        btnLogin.setOnClickListener {
+        findViewById<Button>(R.id.loginButton).setOnClickListener {
             startActivity(Intent(this, Screen4ChooseLuxActivity::class.java))
+            finish()
         }
 
-        tvGoToRegister.setOnClickListener {
+        findViewById<TextView>(R.id.tvGoToRegister).setOnClickListener {
             startActivity(Intent(this, Screen3RegisterActivity::class.java))
         }
     }

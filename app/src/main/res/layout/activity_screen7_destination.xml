@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/txtHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Select Cebu Landmark"
+        android:textColor="#FFD700"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"/>
+
+    <LinearLayout
+        android:id="@+id/destGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/txtHeader"
+        android:layout_marginTop="30dp"
+        android:orientation="vertical">
+
+        <Button
+            android:id="@+id/btnTops"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:backgroundTint="#1A1A1A"
+            android:text="⛰️ TOPS LOOKOUT"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="10dp"
+            android:textStyle="bold"/>
+
+        <Button
+            android:id="@+id/btnSafari"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:backgroundTint="#1A1A1A"
+            android:text="🦁 CEBU SAFARI"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="10dp"
+            android:textStyle="bold"/>
+
+        <Button
+            android:id="@+id/btnOslob"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:backgroundTint="#1A1A1A"
+            android:text="🐋 OSLOB WHALES"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/destGroup"
+        android:layout_marginTop="40dp"
+        android:background="@drawable/car_border"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="20dp">
+        <TextView android:id="@+id/txtDestination" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ready for dispatch..." android:textColor="@android:color/white" />
+        <TextView android:id="@+id/txtFare" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₱0" android:textColor="#FFD700" android:textSize="36sp" android:textStyle="bold" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnReport"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_alignParentBottom="true"
+        android:backgroundTint="#FFD700"
+        android:text="CONFIRM JOURNEY"
+        android:textColor="@android:color/black"
+        android:textStyle="bold"/>
+</RelativeLayout>

@@ -2,56 +2,56 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
+    android:background="@android:color/black"
     android:gravity="center"
-    android:padding="32dp"
-    android:background="@android:color/black">
+    android:orientation="vertical"
+    android:padding="32dp">
 
-    <View
-        android:layout_width="194dp"
-        android:layout_height="220dp"
-        android:layout_marginBottom="69dp"
-        android:background="@drawable/logo" />
+    <ImageView
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_marginBottom="40dp"
+        android:background="@drawable/car_border"
+        android:padding="4dp"
+        android:src="@drawable/ogol" />
 
     <EditText
         android:id="@+id/etUser"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="#1E1E1E"
         android:hint="Username"
-        android:textColorHint="#AAAAAA"
-        android:textColor="@android:color/white"
-        android:layout_marginBottom="16dp"
         android:padding="16dp"
-        android:background="#1E1E1E" />
+        android:textColor="@android:color/white"
+        android:textColorHint="#AAAAAA" />
 
     <EditText
         android:id="@+id/etPass"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="#1E1E1E"
         android:hint="Password"
         android:inputType="textPassword"
-        android:textColorHint="#AAAAAA"
-        android:textColor="@android:color/white"
-        android:layout_marginBottom="32dp"
         android:padding="16dp"
-        android:background="#1E1E1E" />
+        android:textColor="@android:color/white"
+        android:textColorHint="#AAAAAA" />
 
     <Button
         android:id="@+id/loginButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Log in"
+        android:layout_marginTop="32dp"
         android:backgroundTint="@android:color/white"
-        android:textColor="@android:color/black"
         android:padding="16dp"
-        android:textSize="18sp"
-        android:textAllCaps="false"/>
+        android:text="Log in"
+        android:textColor="@android:color/black" />
 
     <TextView
         android:id="@+id/tvGoToRegister"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
         android:text="Don't have an account? Register"
-        android:textColor="@android:color/holo_orange_dark"
-        android:layout_marginTop="24dp" />
+        android:textColor="@android:color/white" />
 </LinearLayout>

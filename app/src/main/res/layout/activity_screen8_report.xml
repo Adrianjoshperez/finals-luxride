@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/txtHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Rate Your Journey"
+        android:textColor="#FFD700"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:layout_centerHorizontal="true" />
+
+    <LinearLayout
+        android:id="@+id/starRow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/txtHeader"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⭐ ⭐ ⭐ ⭐ ⭐" android:textSize="24sp"/>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/lblFeedback"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/starRow"
+        android:layout_marginTop="30dp"
+        android:text="Any compliments or concerns?"
+        android:textColor="#AAAAAA"
+        android:textSize="14sp" />
+
+    <EditText
+        android:id="@+id/etReportMessage"
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:layout_below="@id/lblFeedback"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/car_border"
+        android:gravity="top"
+        android:hint="Type your experience here..."
+        android:padding="16dp"
+        android:textColor="@android:color/white"
+        android:textColorHint="#444444" />
+
+    <Button
+        android:id="@+id/btnSubmitReport"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_below="@id/etReportMessage"
+        android:layout_marginTop="20dp"
+        android:backgroundTint="#1A1A1A"
+        android:text="SUBMIT FEEDBACK"
+        android:textColor="@android:color/white"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btnContinue"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_alignParentBottom="true"
+        android:backgroundTint="#FFD700"
+        android:text="COMPLETE JOURNEY"
+        android:textColor="@android:color/black"
+        android:textStyle="bold" />
+</RelativeLayout>

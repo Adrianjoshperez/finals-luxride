@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/txtHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Booking Confirmed"
+        android:textColor="#FFD700"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:layout_centerHorizontal="true" />
+
+    <FrameLayout
+        android:id="@+id/carCard"
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:layout_below="@id/txtHeader"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/car_border">
+        <ImageView android:id="@+id/imgCar" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/driverCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/carCard"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/car_border"
+        android:gravity="center_vertical"
+        android:padding="16dp">
+        <ImageView
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:src="@drawable/driver"
+            android:scaleType="centerCrop"
+            android:background="@drawable/car_border" />
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Chauffeur: Jotaro Kujo" android:textColor="@android:color/white" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Rating: ⭐ 5.0" android:textColor="#FFD700" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txtTimer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/driverCard"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
+        android:text="Arriving in 5 "
+        android:textColor="@android:color/white"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btnArrived"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_alignParentBottom="true"
+        android:backgroundTint="#FFD700"
+        android:text="Jotaro HAS ARRIVED"
+        android:textColor="@android:color/black"
+        android:textStyle="bold" />
+</RelativeLayout>
